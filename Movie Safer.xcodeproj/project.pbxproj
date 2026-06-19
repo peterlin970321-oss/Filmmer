@@ -29,25 +29,7 @@
 		38B589EB2FE4FA030050C3E0 /* Movie SaferUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = "Movie SaferUITests.xctest"; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
-/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
-		38B589F32FE4FA030050C3E0 /* Exceptions for "Movie Safer" folder in "Movie Safer" target */ = {
-			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
-			membershipExceptions = (
-				Info.plist,
-			);
-			target = 38B589CF2FE4FA000050C3E0 /* Movie Safer */;
-		};
-/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
-
 /* Begin PBXFileSystemSynchronizedRootGroup section */
-		38B589D22FE4FA000050C3E0 /* Movie Safer */ = {
-			isa = PBXFileSystemSynchronizedRootGroup;
-			exceptions = (
-				38B589F32FE4FA030050C3E0 /* Exceptions for "Movie Safer" folder in "Movie Safer" target */,
-			);
-			path = "Movie Safer";
-			sourceTree = "<group>";
-		};
 		38B589E42FE4FA030050C3E0 /* Movie SaferTests */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			path = "Movie SaferTests";
@@ -88,7 +70,6 @@
 		38B589C72FE4FA000050C3E0 = {
 			isa = PBXGroup;
 			children = (
-				38B589D22FE4FA000050C3E0 /* Movie Safer */,
 				38B589E42FE4FA030050C3E0 /* Movie SaferTests */,
 				38B589EE2FE4FA030050C3E0 /* Movie SaferUITests */,
 				38B589D12FE4FA000050C3E0 /* Products */,
@@ -119,9 +100,6 @@
 			buildRules = (
 			);
 			dependencies = (
-			);
-			fileSystemSynchronizedGroups = (
-				38B589D22FE4FA000050C3E0 /* Movie Safer */,
 			);
 			name = "Movie Safer";
 			packageProductDependencies = (
@@ -199,7 +177,7 @@
 					};
 				};
 			};
-			buildConfigurationList = 38B589CB2FE4FA000050C3E0 /* Build configuration list for PBXProject "Movie Safer" */;
+			buildConfigurationList = 38B589CB2FE4FA000050C3E0 /* Build configuration list for PBXProject "Filmmer" */;
 			developmentRegion = en;
 			hasScannedForEncodings = 0;
 			knownRegions = (
@@ -550,7 +528,7 @@
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
-		38B589CB2FE4FA000050C3E0 /* Build configuration list for PBXProject "Movie Safer" */ = {
+		38B589CB2FE4FA000050C3E0 /* Build configuration list for PBXProject "Filmmer" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				38B589F72FE4FA030050C3E0 /* Debug */,

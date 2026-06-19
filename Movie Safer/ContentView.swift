@@ -6,56 +6,39 @@
 //
 
 import SwiftUI
-import SwiftData
 
 struct ContentView: View {
-    @Environment(\.modelContext) private var modelContext
-    @Query private var items: [Item]
-
+    @State private var selection = 0
+    
     var body: some View {
-        NavigationSplitView {
-            List {
-                ForEach(items) { item in
-                    NavigationLink {
-                        Text("Item at \(item.timestamp, format: Date.FormatStyle(date: .numeric, time: .standard))")
-                    } label: {
-                        Text(item.timestamp, format: Date.FormatStyle(date: .numeric, time: .standard))
-                    }
+        TabView(selection: $selection) {
+            
+            Tab("首頁", systemImage: "house", value: 0) {
+                NavigationStack {
+                    HomeView()
+                        .navigationDestination(for: Movie.self) { movie in
+                            MovieDetailView(movie: movie)
+                        }
                 }
-                .onDelete(perform: deleteItems)
+                // ⭐️ 將背景設定移到 NavigationStack 上
+                .background(Color.flimmerDark.ignoresSafeArea())
             }
-            .toolbar {
-                ToolbarItem(placement: .navigationBarTrailing) {
-                    EditButton()
+            
+            Tab("收藏", systemImage: "star.fill", value: 1) {
+                NavigationStack {
+                    FavoriteListView()
                 }
-                ToolbarItem {
-                    Button(action: addItem) {
-                        Label("Add Item", systemImage: "plus")
-                    }
-                }
-            }
-        } detail: {
-            Text("Select an item")
-        }
-    }
-
-    private func addItem() {
-        withAnimation {
-            let newItem = Item(timestamp: Date())
-            modelContext.insert(newItem)
-        }
-    }
-
-    private func deleteItems(offsets: IndexSet) {
-        withAnimation {
-            for index in offsets {
-                modelContext.delete(items[index])
+                // ⭐️ 同樣將背景設定移到這裡
+                .background(Color.flimmerDark.ignoresSafeArea())
             }
         }
+        // 強制整個 App 包含 Tab Bar 都套用深色模式，讓霓虹效果更突出
+        .preferredColorScheme(.dark)
     }
 }
 
-#Preview {
-    ContentView()
-        .modelContainer(for: Item.self, inMemory: true)
+struct ContentView_Previews: PreviewProvider {
+    static var previews: some View {
+        ContentView()
+    }
 }
